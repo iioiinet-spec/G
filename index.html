@@ -1,0 +1,590 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.w{max-width:760px;margin:0 auto;padding:1.5rem 1rem}
+.hd{text-align:center;padding:1.5rem 0 1.8rem}
+.hd h1{font-size:22px;font-weight:500;margin-bottom:5px}
+.hd p{font-size:14px;color:var(--color-text-secondary)}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+.nb{padding:6px 14px;border:0.5px solid var(--color-border-secondary);border-radius:20px;background:transparent;cursor:pointer;font-size:13px;color:var(--color-text-secondary);font-family:var(--font-sans);transition:all .15s}
+.nb:hover{background:var(--color-background-secondary)}
+.nb.on{background:#EEEDFE;border-color:#7F77DD;color:#3C3489}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.st{font-size:16px;font-weight:500;margin-bottom:10px}
+.sb{font-size:14px;color:var(--color-text-secondary);line-height:1.65;margin-bottom:12px}
+.hl{border-left:3px solid #7F77DD;padding:9px 14px;background:#EEEDFE;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;margin:10px 0}
+.hl p{font-size:13px;color:#3C3489;line-height:1.6}
+.hl.t{border-left-color:#1D9E75;background:#E1F5EE}.hl.t p{color:#085041}
+.hl.c{border-left-color:#D85A30;background:#FAECE7}.hl.c p{color:#712B13}
+.hl.b{border-left-color:#185FA5;background:#E6F1FB}.hl.b p{color:#0C447C}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.cmp{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px}
+.cl{font-size:11px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500;margin:2px}
+.bp{background:#EEEDFE;color:#3C3489}.bt{background:#E1F5EE;color:#085041}.bc{background:#FAECE7;color:#712B13}
+.bb{background:#E6F1FB;color:#0C447C}.bgy{background:#F1EFE8;color:#444441}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block;margin-right:7px}
+.dp{background:#7F77DD}.dg{background:#1D9E75}.dr{background:#D85A30}.db{background:#185FA5}
+.si{display:flex;gap:11px;align-items:flex-start;margin-bottom:9px}
+.sn{width:23px;height:23px;border-radius:50%;background:#EEEDFE;color:#3C3489;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.sx{font-size:14px;line-height:1.6;color:var(--color-text-secondary)}
+.sx code{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;color:var(--color-text-primary)}
+.fml{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 16px;font-family:var(--font-mono);font-size:15px;text-align:center;margin:10px 0;color:var(--color-text-primary)}
+svg.demo{width:100%;border-radius:var(--border-radius-md);margin:10px 0}
+.tbbar{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:14px;gap:4px}
+.tb{padding:6px 14px;font-size:13px;cursor:pointer;color:var(--color-text-secondary);border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--font-sans);transition:all .15s}
+.tb.on{color:#534AB7;border-bottom-color:#7F77DD}
+.tbc{display:none}.tbc.on{display:block}
+.term{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.term:last-child{border-bottom:none}
+.tn{font-size:12px;font-weight:500;color:#3C3489;background:#EEEDFE;padding:2px 8px;border-radius:10px;flex-shrink:0;white-space:nowrap}
+.td{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.td code{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;color:var(--color-text-primary)}
+.qi{padding:9px 13px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;font-family:var(--font-sans);background:transparent;color:var(--color-text-primary);text-align:left;transition:all .15s;width:100%;margin-bottom:7px}
+.qi:hover:not(:disabled){background:var(--color-background-secondary)}
+.qi.ok{background:#E1F5EE;border-color:#1D9E75;color:#085041}
+.qi.ng{background:#FCEBEB;border-color:#E24B4A;color:#501313}
+.qfb{font-size:13px;padding:9px 13px;border-radius:var(--border-radius-md);margin-bottom:12px;line-height:1.55}
+.qfb.ok{background:#E1F5EE;color:#085041}.qfb.ng{background:#FCEBEB;color:#501313}
+.btn{padding:8px 18px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;cursor:pointer;font-size:13px;font-family:var(--font-sans);color:var(--color-text-primary);transition:all .15s}
+.btn:hover{background:var(--color-background-secondary)}.btn:active{transform:scale(.98)}
+.btnp{background:#EEEDFE;border-color:#7F77DD;color:#3C3489}.btnp:hover{background:#CECBF6}
+.qn{font-size:13px;color:var(--color-text-secondary)}
+.sc{text-align:center;padding:2rem}
+.scn{font-size:48px;font-weight:500;color:#534AB7}
+.scl{font-size:14px;color:var(--color-text-secondary);margin-top:5px}
+.scm{font-size:15px;margin-top:14px}
+.mat{border-collapse:collapse;font-family:var(--font-mono);font-size:13px;margin:10px auto}
+.mat td,.mat th{border:0.5px solid var(--color-border-secondary);padding:5px 10px;text-align:center;color:var(--color-text-primary)}
+.mat th{background:var(--color-background-secondary);font-weight:500}
+.mat .hi{background:#EEEDFE;color:#3C3489;font-weight:500}
+.slider-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.slider-row label{font-size:13px;color:var(--color-text-secondary);min-width:60px}
+.slider-row span{font-size:14px;font-weight:500;min-width:28px}
+.calc-out{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 16px;margin-top:10px}
+.calc-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:14px}
+.calc-val{font-weight:500;color:#534AB7}
+</style>
+
+<div class="w">
+  <div class="hd">
+    <h1>그래프 이론</h1>
+    <p>중등정보올림피아드 이산수학 핵심 개념</p>
+  </div>
+
+  <nav class="nav">
+    <button class="nb on" onclick="show('intro')">개요</button>
+    <button class="nb" onclick="show('terms')">기본 용어</button>
+    <button class="nb" onclick="show('types')">그래프 종류</button>
+    <button class="nb" onclick="show('formulas')">핵심 공식</button>
+    <button class="nb" onclick="show('matrix')">인접행렬</button>
+    <button class="nb" onclick="show('tree')">트리</button>
+    <button class="nb" onclick="show('calc')">계산기</button>
+    <button class="nb" onclick="show('quiz')">퀴즈</button>
+  </nav>
+
+  <!-- 개요 -->
+  <div id="s-intro" class="sec on">
+    <div class="card">
+      <div class="st">그래프란?</div>
+      <div class="sb">점(정점)과 선(간선)으로 관계를 나타내는 수학 도구입니다.</div>
+      <svg class="demo" viewBox="0 0 560 180">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <line x1="90" y1="90" x2="190" y2="50" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+        <line x1="90" y1="90" x2="190" y2="130" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+        <line x1="190" y1="50" x2="310" y2="50" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+        <line x1="190" y1="130" x2="310" y2="130" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+        <line x1="310" y1="50" x2="310" y2="130" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+        <circle cx="90" cy="90" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+        <circle cx="190" cy="50" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+        <circle cx="190" cy="130" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+        <circle cx="310" cy="50" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+        <circle cx="310" cy="130" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+        <text x="90" y="90" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">A</text>
+        <text x="190" y="50" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">B</text>
+        <text x="190" y="130" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">C</text>
+        <text x="310" y="50" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">D</text>
+        <text x="310" y="130" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">E</text>
+        <text x="50" y="175" font-size="12" fill="#888780">G = (V, E)</text>
+        <text x="50" y="155" font-size="12" fill="#888780">V = {A,B,C,D,E}   E = 5개 간선</text>
+        <line x1="380" y1="90" x2="480" y2="90" stroke="#1D9E75" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+        <circle cx="380" cy="90" r="18" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+        <circle cx="480" cy="90" r="18" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+        <text x="380" y="90" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">A</text>
+        <text x="480" y="90" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">B</text>
+        <text x="430" y="65" text-anchor="middle" font-size="12" fill="#888780">방향 그래프</text>
+        <text x="200" y="25" text-anchor="middle" font-size="12" fill="#888780">무방향 그래프</text>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="st">올림피아드에서 중요한 이유</div>
+      <div class="g2">
+        <div class="cmp"><div class="cl">연결되는 단원</div>
+          <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">
+            <span class="badge bp">집합</span><span class="badge bt">조합</span><span class="badge bb">행렬</span><span class="badge bc">경우의 수</span><span class="badge bgy">증명</span>
+          </div>
+        </div>
+        <div class="cmp"><div class="cl">자주 나오는 질문</div>
+          <div style="margin-top:4px;font-size:13px;color:var(--color-text-secondary);line-height:1.7;">
+            차수 구하기 · 간선 수 계산<br>트리 판단 · 경로 개수<br>인접행렬 해석 · 증명
+          </div>
+        </div>
+      </div>
+      <div class="hl"><p>그래프를 이해하면 이산수학 여러 주제를 함께 풀 수 있습니다.</p></div>
+    </div>
+    <div class="card">
+      <div class="st">그래프를 풀 때 순서</div>
+      <div class="si"><div class="sn">1</div><div class="sx">정점이 무엇인지 찾기 — 사람인지, 도시인지, 상태인지</div></div>
+      <div class="si"><div class="sn">2</div><div class="sx">간선이 무엇을 뜻하는지 찾기 — 친구·이동·비교 관계인지</div></div>
+      <div class="si"><div class="sn">3</div><div class="sx">방향이 있는지 없는지 확인 — A→B인지, A—B인지</div></div>
+      <div class="si"><div class="sn">4</div><div class="sx">연결 여부 확인 — 한 덩어리인지, 여러 조각인지</div></div>
+      <div class="si"><div class="sn">5</div><div class="sx">사이클 여부 확인 — 돌아오는 길이 있는지</div></div>
+      <div class="si"><div class="sn">6</div><div class="sx">차수/간선 수 계산 — 차수의 합 공식 활용</div></div>
+      <div class="si"><div class="sn">7</div><div class="sx">특별한 그래프인지 — 트리·완전그래프·순환그래프 판단</div></div>
+    </div>
+  </div>
+
+  <!-- 기본 용어 -->
+  <div id="s-terms" class="sec">
+    <div class="card">
+      <div class="st">핵심 용어 정리</div>
+      <div class="term"><div class="tn">정점(Vertex)</div><div class="td">그래프의 점. 집합 V로 표현합니다.</div></div>
+      <div class="term"><div class="tn">간선(Edge)</div><div class="td">정점과 정점을 잇는 선. 집합 E로 표현합니다.</div></div>
+      <div class="term"><div class="tn">인접(Adjacent)</div><div class="td">두 정점이 간선 하나로 바로 연결되어 있을 때. A-B가 직접 연결 → A와 B는 인접.</div></div>
+      <div class="term"><div class="tn">차수(Degree)</div><div class="td">어떤 정점에 연결된 간선의 개수. A에서 선이 3개 나오면 deg(A) = 3.</div></div>
+      <div class="term"><div class="tn">경로(Path)</div><div class="td">정점을 따라 이동하는 순서. 예: A → B → C → D</div></div>
+      <div class="term"><div class="tn">경로의 길이</div><div class="td">지나간 간선의 개수. A→B→C는 간선 2개이므로 길이 2.</div></div>
+      <div class="term"><div class="tn">단순경로</div><div class="td">같은 정점을 반복하지 않는 경로. 올림피아드에서 자주 묻습니다.</div></div>
+      <div class="term"><div class="tn">순환(Cycle)</div><div class="td">출발한 정점으로 다시 돌아오는 경로. 예: A→B→C→A</div></div>
+      <div class="term"><div class="tn">연결그래프</div><div class="td">모든 정점이 서로 어떤 경로로든 이어져 있는 그래프.</div></div>
+      <div class="term"><div class="tn">연결요소</div><div class="td">서로 이어져 있는 정점들의 묶음. 비연결그래프에서 여러 개 존재.</div></div>
+      <div class="term"><div class="tn">입차수/출차수</div><div class="td">방향 그래프에서 들어오는 화살표 수(입차수) / 나가는 화살표 수(출차수).</div></div>
+    </div>
+    <div class="card">
+      <div class="st">워크 · 트레일 · 경로 차이</div>
+      <div class="g3">
+        <div class="cmp" style="background:#EEEDFE;border-color:#AFA9EC;">
+          <div class="cl" style="color:#534AB7;">워크(walk)</div>
+          <div style="font-size:13px;color:#3C3489;line-height:1.6;">정점·간선 반복 가능. 가장 자유로움.</div>
+        </div>
+        <div class="cmp" style="background:#E1F5EE;border-color:#5DCAA5;">
+          <div class="cl" style="color:#0F6E56;">트레일(trail)</div>
+          <div style="font-size:13px;color:#085041;line-height:1.6;">간선 반복 금지. 정점은 반복 가능.</div>
+        </div>
+        <div class="cmp" style="background:#E6F1FB;border-color:#85B7EB;">
+          <div class="cl" style="color:#185FA5;">경로(path)</div>
+          <div style="font-size:13px;color:#0C447C;line-height:1.6;">정점 반복도 금지. 가장 엄격.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 그래프 종류 -->
+  <div id="s-types" class="sec">
+    <div class="tbbar">
+      <button class="tb on" onclick="showTab('tp1')">무방향/방향</button>
+      <button class="tb" onclick="showTab('tp2')">특수 그래프</button>
+      <button class="tb" onclick="showTab('tp3')">단순/다중/루프</button>
+    </div>
+    <div id="tp1" class="tbc on">
+      <div class="card">
+        <div class="g2">
+          <div>
+            <div class="st">무방향 그래프</div>
+            <div class="sb">간선에 방향이 없음. A—B는 양쪽 모두 이동 가능.</div>
+            <svg viewBox="0 0 240 140" style="width:100%">
+              <line x1="60" y1="70" x2="180" y2="70" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+              <circle cx="60" cy="70" r="20" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+              <circle cx="180" cy="70" r="20" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+              <text x="60" y="70" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">A</text>
+              <text x="180" y="70" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">B</text>
+              <text x="120" y="50" text-anchor="middle" font-size="12" fill="#888780">A에서 B, B에서 A 가능</text>
+              <text x="120" y="125" text-anchor="middle" font-size="12" fill="#888780">친구 관계, 양방향 도로</text>
+            </svg>
+          </div>
+          <div>
+            <div class="st">방향 그래프</div>
+            <div class="sb">간선에 방향이 있음. A→B는 A에서 B만 이동 가능.</div>
+            <svg viewBox="0 0 240 140" style="width:100%">
+              <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+              <line x1="80" y1="70" x2="158" y2="70" stroke="#1D9E75" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+              <circle cx="60" cy="70" r="20" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+              <circle cx="180" cy="70" r="20" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+              <text x="60" y="70" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">A</text>
+              <text x="180" y="70" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">B</text>
+              <text x="120" y="50" text-anchor="middle" font-size="12" fill="#888780">A→B만 가능</text>
+              <text x="120" y="125" text-anchor="middle" font-size="12" fill="#888780">팔로우, 일방통행, 순서</text>
+            </svg>
+          </div>
+        </div>
+        <div class="hl b"><p>인접행렬이 대칭이면 무방향 그래프, 비대칭이면 방향 그래프입니다.</p></div>
+      </div>
+    </div>
+    <div id="tp2" class="tbc">
+      <div class="card">
+        <div class="st">경로그래프 Pₙ</div>
+        <svg viewBox="0 0 380 90" style="width:100%">
+          <line x1="60" y1="45" x2="130" y2="45" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+          <line x1="150" y1="45" x2="220" y2="45" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+          <line x1="240" y1="45" x2="310" y2="45" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+          <circle cx="60" cy="45" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+          <circle cx="140" cy="45" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+          <circle cx="225" cy="45" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+          <circle cx="310" cy="45" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+          <text x="60" y="45" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#3C3489">A</text>
+          <text x="140" y="45" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#3C3489">B</text>
+          <text x="225" y="45" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#3C3489">C</text>
+          <text x="310" y="45" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#3C3489">D</text>
+          <text x="60" y="75" text-anchor="middle" font-size="11" fill="#888780">차수 1</text>
+          <text x="140" y="75" text-anchor="middle" font-size="11" fill="#888780">차수 2</text>
+          <text x="225" y="75" text-anchor="middle" font-size="11" fill="#888780">차수 2</text>
+          <text x="310" y="75" text-anchor="middle" font-size="11" fill="#888780">차수 1</text>
+        </svg>
+        <div class="hl"><p>양 끝 차수 1, 가운데 차수 2. 간선 수 = n − 1.</p></div>
+      </div>
+      <div class="card">
+        <div class="st">순환그래프 Cₙ</div>
+        <svg viewBox="0 0 300 200" style="width:100%">
+          <line x1="150" y1="32" x2="258" y2="100" stroke="#1D9E75" stroke-width="1.5" fill="none"/>
+          <line x1="258" y1="100" x2="204" y2="180" stroke="#1D9E75" stroke-width="1.5" fill="none"/>
+          <line x1="204" y1="180" x2="96" y2="180" stroke="#1D9E75" stroke-width="1.5" fill="none"/>
+          <line x1="96" y1="180" x2="42" y2="100" stroke="#1D9E75" stroke-width="1.5" fill="none"/>
+          <line x1="42" y1="100" x2="150" y2="32" stroke="#1D9E75" stroke-width="1.5" fill="none"/>
+          <circle cx="150" cy="22" r="18" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+          <circle cx="268" cy="100" r="18" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+          <circle cx="215" cy="185" r="18" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+          <circle cx="85" cy="185" r="18" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+          <circle cx="32" cy="100" r="18" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+          <text x="150" y="22" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="#085041">A</text>
+          <text x="268" y="100" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="#085041">B</text>
+          <text x="215" y="185" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="#085041">C</text>
+          <text x="85" y="185" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="#085041">D</text>
+          <text x="32" y="100" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="#085041">E</text>
+        </svg>
+        <div class="hl t"><p>모든 정점 차수 = 2. 간선 수 = n. C₅(오각형).</p></div>
+      </div>
+      <div class="card">
+        <div class="st">완전그래프 Kₙ</div>
+        <div class="sb">모든 정점쌍이 연결. 간선 수 = n(n−1)/2</div>
+        <svg viewBox="0 0 300 180" style="width:100%">
+          <line x1="150" y1="25" x2="260" y2="95" stroke="#D85A30" stroke-width="1" fill="none"/>
+          <line x1="150" y1="25" x2="204" y2="165" stroke="#D85A30" stroke-width="1" fill="none"/>
+          <line x1="150" y1="25" x2="96" y2="165" stroke="#D85A30" stroke-width="1" fill="none"/>
+          <line x1="150" y1="25" x2="40" y2="95" stroke="#D85A30" stroke-width="1" fill="none"/>
+          <line x1="260" y1="95" x2="204" y2="165" stroke="#D85A30" stroke-width="1" fill="none"/>
+          <line x1="260" y1="95" x2="96" y2="165" stroke="#D85A30" stroke-width="1" fill="none"/>
+          <line x1="260" y1="95" x2="40" y2="95" stroke="#D85A30" stroke-width="1" fill="none"/>
+          <line x1="204" y1="165" x2="96" y2="165" stroke="#D85A30" stroke-width="1" fill="none"/>
+          <line x1="204" y1="165" x2="40" y2="95" stroke="#D85A30" stroke-width="1" fill="none"/>
+          <line x1="96" y1="165" x2="40" y2="95" stroke="#D85A30" stroke-width="1" fill="none"/>
+          <circle cx="150" cy="20" r="16" fill="#FAECE7" stroke="#D85A30" stroke-width="1.5"/>
+          <circle cx="265" cy="95" r="16" fill="#FAECE7" stroke="#D85A30" stroke-width="1.5"/>
+          <circle cx="208" cy="165" r="16" fill="#FAECE7" stroke="#D85A30" stroke-width="1.5"/>
+          <circle cx="92" cy="165" r="16" fill="#FAECE7" stroke="#D85A30" stroke-width="1.5"/>
+          <circle cx="35" cy="95" r="16" fill="#FAECE7" stroke="#D85A30" stroke-width="1.5"/>
+          <text x="150" y="20" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="#712B13">A</text>
+          <text x="265" y="95" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="#712B13">B</text>
+          <text x="208" y="165" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="#712B13">C</text>
+          <text x="92" y="165" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="#712B13">D</text>
+          <text x="35" y="95" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="#712B13">E</text>
+        </svg>
+        <div class="hl c"><p>K₅: 정점 5개, 간선 5×4÷2 = 10개. 모든 정점 차수 = n−1 = 4.</p></div>
+      </div>
+    </div>
+    <div id="tp3" class="tbc">
+      <div class="card">
+        <div class="g3">
+          <div class="cmp" style="background:#EEEDFE;border-color:#AFA9EC;">
+            <div class="cl" style="color:#534AB7;">단순그래프</div>
+            <div style="font-size:13px;color:#3C3489;line-height:1.6;">루프 없음<br>다중간선 없음<br>기초에서 주로 다룸</div>
+          </div>
+          <div class="cmp" style="background:#FAECE7;border-color:#F0997B;">
+            <div class="cl" style="color:#993C1D;">루프(loop)</div>
+            <div style="font-size:13px;color:#712B13;line-height:1.6;">자기 자신으로 연결되는 간선<br>A → A</div>
+          </div>
+          <div class="cmp" style="background:#F1EFE8;border-color:#B4B2A9;">
+            <div class="cl" style="color:#5F5E5A;">다중간선</div>
+            <div style="font-size:13px;color:#444441;line-height:1.6;">같은 두 정점 사이에 간선이 여러 개<br>기초에서 제외하는 경우 많음</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 핵심 공식 -->
+  <div id="s-formulas" class="sec">
+    <div class="card">
+      <div class="st">공식 1 — 차수의 합</div>
+      <div class="fml">∑ deg(v) = 2|E|</div>
+      <div class="sb">간선 하나는 양쪽 정점에 각각 1번씩 세어지기 때문입니다. 간선이 5개면 차수의 합 = 10.</div>
+      <div class="hl"><p>이 공식은 올림피아드에서 가장 자주 나옵니다. 반드시 암기하세요.</p></div>
+    </div>
+    <div class="card">
+      <div class="st">공식 2 — 홀수 차수 정점의 개수</div>
+      <div class="fml">홀수 차수 정점의 개수는 항상 짝수개</div>
+      <div class="sb">홀수 차수 정점이 1개, 3개, 5개인 그래프는 불가능합니다.</div>
+      <div class="hl c"><p>홀수 차수 정점이 3개인 그래프가 가능한가? → 불가능. 짝수개여야 합니다.</p></div>
+    </div>
+    <div class="card">
+      <div class="st">공식 3 — 완전그래프 Kₙ의 간선 수</div>
+      <div class="fml">n(n−1) / 2</div>
+      <div class="sb">정점 2개를 고르면 간선 하나가 생기므로 nC₂ = n(n−1)/2 입니다.</div>
+      <div class="g3" style="margin-top:10px;">
+        <div style="background:#FAECE7;border-radius:var(--border-radius-md);padding:10px;text-align:center;">
+          <div style="font-size:12px;color:#993C1D;margin-bottom:4px;">K₃</div>
+          <div style="font-size:18px;font-weight:500;color:#712B13;">3</div>
+        </div>
+        <div style="background:#FAECE7;border-radius:var(--border-radius-md);padding:10px;text-align:center;">
+          <div style="font-size:12px;color:#993C1D;margin-bottom:4px;">K₄</div>
+          <div style="font-size:18px;font-weight:500;color:#712B13;">6</div>
+        </div>
+        <div style="background:#FAECE7;border-radius:var(--border-radius-md);padding:10px;text-align:center;">
+          <div style="font-size:12px;color:#993C1D;margin-bottom:4px;">K₆</div>
+          <div style="font-size:18px;font-weight:500;color:#712B13;">15</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="st">공식 4 — 트리의 간선 수</div>
+      <div class="fml">정점 n개인 트리의 간선 수 = n − 1</div>
+      <div class="hl t"><p>연결되어 있고 사이클이 없으면 트리입니다. 이 공식은 반드시 외워야 합니다.</p></div>
+    </div>
+    <div class="card">
+      <div class="st">서술형에서 꼭 써야 하는 문장</div>
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px;">
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:7px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);line-height:1.5;">"정점의 차수의 합은 간선 수의 2배이므로…"</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:7px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);line-height:1.5;">"홀수 차수 정점의 개수는 짝수이므로…"</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:7px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);line-height:1.5;">"연결되어 있고 사이클이 없으므로 트리이다."</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:7px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);line-height:1.5;">"인접행렬이 대칭이므로 무방향 그래프이다."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 인접행렬 -->
+  <div id="s-matrix" class="sec">
+    <div class="card">
+      <div class="st">인접행렬이란?</div>
+      <div class="sb">정점이 n개일 때 n×n 표를 만들어 두 정점이 연결되면 1, 아니면 0으로 표시합니다.</div>
+      <div class="g2" style="align-items:start">
+        <div>
+          <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:8px;">간선: A-B, A-C, B-D, C-D</div>
+          <table class="mat">
+            <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+            <tr><th>A</th><td class="hi">0</td><td class="hi">1</td><td class="hi">1</td><td>0</td></tr>
+            <tr><th>B</th><td class="hi">1</td><td>0</td><td>0</td><td class="hi">1</td></tr>
+            <tr><th>C</th><td class="hi">1</td><td>0</td><td>0</td><td class="hi">1</td></tr>
+            <tr><th>D</th><td>0</td><td class="hi">1</td><td class="hi">1</td><td>0</td></tr>
+          </table>
+        </div>
+        <div>
+          <svg viewBox="0 0 220 200" style="width:100%">
+            <line x1="110" y1="30" x2="50" y2="100" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+            <line x1="110" y1="30" x2="170" y2="100" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+            <line x1="50" y1="100" x2="110" y2="170" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+            <line x1="170" y1="100" x2="110" y2="170" stroke="#7F77DD" stroke-width="1.5" fill="none"/>
+            <circle cx="110" cy="25" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+            <circle cx="40" cy="100" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+            <circle cx="180" cy="100" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+            <circle cx="110" cy="175" r="18" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+            <text x="110" y="25" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#3C3489">A</text>
+            <text x="40" y="100" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#3C3489">B</text>
+            <text x="180" y="100" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#3C3489">C</text>
+            <text x="110" y="175" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#3C3489">D</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="st">인접행렬 읽는 법 — 5단계</div>
+      <div class="si"><div class="sn">1</div><div class="sx">행과 열의 정점 이름 확인</div></div>
+      <div class="si"><div class="sn">2</div><div class="sx">1이 있는 곳 찾기 → 연결된 정점 확인</div></div>
+      <div class="si"><div class="sn">3</div><div class="sx">한 행의 1의 개수 = 해당 정점의 차수</div></div>
+      <div class="si"><div class="sn">4</div><div class="sx">대칭인지 확인 → 대칭이면 무방향 그래프</div></div>
+      <div class="si"><div class="sn">5</div><div class="sx">대각선(자기 자신) 성분 확인 → 1이면 루프 존재</div></div>
+      <div class="hl t"><p>A행에 1이 2개이면 A의 차수 = 2입니다.</p></div>
+    </div>
+  </div>
+
+  <!-- 트리 -->
+  <div id="s-tree" class="sec">
+    <div class="card">
+      <div class="st">트리의 정의</div>
+      <div class="fml">트리 = 연결 + 사이클 없음</div>
+      <div class="g2">
+        <div class="cmp" style="background:#E1F5EE;border-color:#5DCAA5;">
+          <div class="cl" style="color:#0F6E56;">트리인 그래프</div>
+          <svg viewBox="0 0 200 140" style="width:100%">
+            <line x1="100" y1="25" x2="50" y2="85" stroke="#1D9E75" stroke-width="1.5" fill="none"/>
+            <line x1="100" y1="25" x2="150" y2="85" stroke="#1D9E75" stroke-width="1.5" fill="none"/>
+            <line x1="50" y1="85" x2="25" y2="130" stroke="#1D9E75" stroke-width="1.5" fill="none"/>
+            <line x1="50" y1="85" x2="75" y2="130" stroke="#1D9E75" stroke-width="1.5" fill="none"/>
+            <circle cx="100" cy="22" r="16" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+            <circle cx="50" cy="85" r="16" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+            <circle cx="150" cy="85" r="16" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+            <circle cx="25" cy="130" r="14" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+            <circle cx="75" cy="130" r="14" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+            <text x="100" y="22" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#085041">A</text>
+            <text x="50" y="85" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#085041">B</text>
+            <text x="150" y="85" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#085041">C</text>
+            <text x="25" y="130" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#085041">D</text>
+            <text x="75" y="130" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#085041">E</text>
+          </svg>
+          <div style="font-size:12px;color:#0F6E56;margin-top:4px;">정점 5개, 간선 4개(= n−1) ✓</div>
+        </div>
+        <div class="cmp" style="background:#FCEBEB;border-color:#F09595;">
+          <div class="cl" style="color:#A32D2D;">트리가 아닌 그래프</div>
+          <svg viewBox="0 0 200 140" style="width:100%">
+            <line x1="60" y1="40" x2="140" y2="40" stroke="#E24B4A" stroke-width="1.5" fill="none"/>
+            <line x1="140" y1="40" x2="140" y2="110" stroke="#E24B4A" stroke-width="1.5" fill="none"/>
+            <line x1="140" y1="110" x2="60" y2="110" stroke="#E24B4A" stroke-width="1.5" fill="none"/>
+            <line x1="60" y1="110" x2="60" y2="40" stroke="#E24B4A" stroke-width="1.5" fill="none"/>
+            <circle cx="60" cy="40" r="16" fill="#FCEBEB" stroke="#E24B4A" stroke-width="1.5"/>
+            <circle cx="140" cy="40" r="16" fill="#FCEBEB" stroke="#E24B4A" stroke-width="1.5"/>
+            <circle cx="140" cy="110" r="16" fill="#FCEBEB" stroke="#E24B4A" stroke-width="1.5"/>
+            <circle cx="60" cy="110" r="16" fill="#FCEBEB" stroke="#E24B4A" stroke-width="1.5"/>
+            <text x="60" y="40" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#791F1F">A</text>
+            <text x="140" y="40" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#791F1F">B</text>
+            <text x="140" y="110" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#791F1F">C</text>
+            <text x="60" y="110" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#791F1F">D</text>
+          </svg>
+          <div style="font-size:12px;color:#A32D2D;margin-top:4px;">사이클 A→B→C→D→A 존재 ✗</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="st">트리의 중요 성질</div>
+      <div class="si"><div class="sn" style="background:#E1F5EE;color:#085041;">1</div><div class="sx">정점 n개인 트리의 간선 수는 항상 <code>n − 1</code></div></div>
+      <div class="si"><div class="sn" style="background:#E1F5EE;color:#085041;">2</div><div class="sx">임의의 두 정점 사이의 경로가 정확히 하나</div></div>
+      <div class="si"><div class="sn" style="background:#E1F5EE;color:#085041;">3</div><div class="sx">간선 하나를 제거하면 연결이 끊김</div></div>
+      <div class="si"><div class="sn" style="background:#E1F5EE;color:#085041;">4</div><div class="sx">간선 하나를 더하면 사이클이 생김</div></div>
+      <div class="hl t"><p>모든 트리는 그래프이지만, 모든 그래프가 트리는 아닙니다.</p></div>
+    </div>
+  </div>
+
+  <!-- 계산기 -->
+  <div id="s-calc" class="sec">
+    <div class="card">
+      <div class="st">완전그래프 간선 수 계산기</div>
+      <div class="slider-row">
+        <label>정점 수 n</label>
+        <input type="range" min="2" max="15" value="5" step="1" id="kn-sl" oninput="calcKn(this.value)" style="flex:1">
+        <span id="kn-n">5</span>
+      </div>
+      <div class="calc-out">
+        <div class="calc-row"><span>정점 수 n</span><span class="calc-val" id="kn-v1">5</span></div>
+        <div class="calc-row"><span>간선 수 n(n−1)/2</span><span class="calc-val" id="kn-v2">10</span></div>
+        <div class="calc-row"><span>각 정점의 차수 (n−1)</span><span class="calc-val" id="kn-v3">4</span></div>
+        <div class="calc-row"><span>차수의 합 (= 간선×2)</span><span class="calc-val" id="kn-v4">20</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="st">트리 판단 계산기</div>
+      <div class="slider-row">
+        <label>정점 수</label>
+        <input type="range" min="2" max="12" value="5" step="1" id="tr-v" oninput="calcTree()" style="flex:1">
+        <span id="tr-vv">5</span>
+      </div>
+      <div class="slider-row">
+        <label>간선 수</label>
+        <input type="range" min="0" max="20" value="4" step="1" id="tr-e" oninput="calcTree()" style="flex:1">
+        <span id="tr-ev">4</span>
+      </div>
+      <div class="calc-out">
+        <div class="calc-row"><span>트리가 되려면 간선 수</span><span class="calc-val" id="tr-need">4</span></div>
+        <div class="calc-row"><span>현재 간선 수</span><span class="calc-val" id="tr-cur">4</span></div>
+        <div class="calc-row"><span>간선 조건 충족?</span><span class="calc-val" id="tr-res">✓ 가능 (연결 확인 필요)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="st">차수의 합 확인기</div>
+      <div class="slider-row">
+        <label>간선 수</label>
+        <input type="range" min="1" max="20" value="5" step="1" id="deg-e" oninput="calcDeg(this.value)" style="flex:1">
+        <span id="deg-ev">5</span>
+      </div>
+      <div class="calc-out">
+        <div class="calc-row"><span>간선 수 |E|</span><span class="calc-val" id="deg-v1">5</span></div>
+        <div class="calc-row"><span>차수의 합 = 2|E|</span><span class="calc-val" id="deg-v2">10</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 퀴즈 -->
+  <div id="s-quiz" class="sec">
+    <div class="card" id="qbox"><div id="qarea"></div></div>
+  </div>
+</div>
+
+<script>
+function show(n){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s-'+n).classList.add('on');
+  const ns=['intro','terms','types','formulas','matrix','tree','calc','quiz'];
+  document.querySelectorAll('.nb').forEach((b,i)=>b.classList.toggle('on',ns[i]===n));
+  if(n==='quiz') rq();
+}
+function showTab(id){
+  document.querySelectorAll('.tbc').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(t=>t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  event.target.classList.add('on');
+}
+function calcKn(v){
+  v=parseInt(v);
+  document.getElementById('kn-n').textContent=v;
+  document.getElementById('kn-v1').textContent=v;
+  document.getElementById('kn-v2').textContent=Math.round(v*(v-1)/2);
+  document.getElementById('kn-v3').textContent=v-1;
+  document.getElementById('kn-v4').textContent=v*(v-1);
+}
+function calcTree(){
+  const v=parseInt(document.getElementById('tr-v').value);
+  const e=parseInt(document.getElementById('tr-e').value);
+  document.getElementById('tr-vv').textContent=v;
+  document.getElementById('tr-ev').textContent=e;
+  document.getElementById('tr-need').textContent=v-1;
+  document.getElementById('tr-cur').textContent=e;
+  const ok=e===v-1;
+  document.getElementById('tr-res').textContent=ok?'✓ 가능 (연결 확인 필요)':'✗ 불가능';
+  document.getElementById('tr-res').style.color=ok?'#1D9E75':'#E24B4A';
+}
+function calcDeg(v){
+  v=parseInt(v);
+  document.getElementById('deg-ev').textContent=v;
+  document.getElementById('deg-v1').textContent=v;
+  document.getElementById('deg-v2').textContent=v*2;
+}
+const qs=[
+  {q:"무방향 그래프에서 간선이 7개일 때 모든 정점의 차수의 합은?",opts:["7","14","21","3.5"],ans:1,ex:"차수의 합 = 2|E| = 2×7 = 14입니다."},
+  {q:"홀수 차수를 가지는 정점이 5개인 무방향 그래프는 가능한가?",opts:["가능하다","불가능하다","간선 수에 따라 다르다","정점 수에 따라 다르다"],ans:1,ex:"홀수 차수 정점의 개수는 항상 짝수개여야 합니다. 5개(홀수)는 불가능합니다."},
+  {q:"K₅(완전그래프, 정점 5개)의 간선 수는?",opts:["5","8","10","20"],ans:2,ex:"n(n−1)/2 = 5×4/2 = 10개입니다."},
+  {q:"정점이 8개인 트리의 간선 수는?",opts:["8","7","6","9"],ans:1,ex:"트리의 간선 수 = n−1 = 8−1 = 7개입니다."},
+  {q:"인접행렬이 대칭행렬(aᵢⱼ = aⱼᵢ)이면 어떤 그래프인가?",opts:["방향 그래프","무방향 그래프","완전그래프","트리"],ans:1,ex:"무방향 그래프는 A-B 연결이 곧 B-A 연결이므로 인접행렬이 대칭이 됩니다."},
+  {q:"'연결되어 있고 사이클이 없는 그래프'는?",opts:["완전그래프","경로그래프","트리","순환그래프"],ans:2,ex:"트리 = 연결 + 사이클 없음. 이 정의는 반드시 암기해야 합니다."},
+  {q:"방향 그래프에서 어떤 정점으로 들어오는 화살표 수를 무엇이라 하는가?",opts:["출차수","입차수","차수","연결수"],ans:1,ex:"들어오는 화살표 수 = 입차수(in-degree), 나가는 화살표 수 = 출차수(out-degree)입니다."},
+  {q:"정점이 n개인 무방향 단순그래프에서 가능한 최대 간선 수는?",opts:["n","n−1","n(n−1)/2","n²"],ans:2,ex:"완전그래프 Kₙ의 간선 수 n(n−1)/2가 최대입니다. 단순그래프는 루프·다중간선이 없기 때문입니다."},
+];
+let cur=0,score=0;
+function rq(){
+  const qa=document.getElementById('qarea');
+  if(cur>=qs.length){
+    const p=Math.round(score/qs.length*100);
+    const m=p>=90?"완벽합니다!":p>=75?"잘 이해하고 있습니다!":p>=50?"조금 더 복습해 보세요.":"처음부터 다시 읽어보세요.";
+    qa.innerHTML=`<div class="sc"><div class="scn">${score}/${qs.length}</div><div class="scl">정답률 ${p}%</div><div class="scm">${m}</div><button class="btn btnp" style="margin-top:18px;" onclick="cur=0;score=0;rq()">다시 풀기</button></div>`;
+    return;
+  }
+  const q=qs[cur];
+  const opts=q.opts.map((o,i)=>`<button class="qi" id="qi${i}" onclick="ans(${i})">${o}</button>`).join('');
+  qa.innerHTML=`<div class="qn">문제 ${cur+1} / ${qs.length}</div><div style="font-size:15px;font-weight:500;margin:10px 0 14px;line-height:1.5;">${q.q}</div><div>${opts}</div><div id="qfb"></div><div style="display:flex;justify-content:flex-end;margin-top:8px;"><button class="btn btnp" id="nb" style="display:none;" onclick="cur++;rq()">다음 →</button></div>`;
+}
+function ans(i){
+  const q=qs[cur];
+  document.querySelectorAll('.qi').forEach(b=>b.disabled=true);
+  if(i===q.ans){score++;document.getElementById('qi'+i).classList.add('ok');document.getElementById('qfb').innerHTML=`<div class="qfb ok">정답입니다! ${q.ex}</div>`;}
+  else{document.getElementById('qi'+i).classList.add('ng');document.getElementById('qi'+q.ans).classList.add('ok');document.getElementById('qfb').innerHTML=`<div class="qfb ng">틀렸습니다. ${q.ex}</div>`;}
+  document.getElementById('nb').style.display='block';
+}
+</script>
