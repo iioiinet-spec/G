@@ -1,0 +1,375 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.w{max-width:760px;margin:0 auto;padding:1.5rem 1rem}
+.hd{text-align:center;padding:1.5rem 0 1.8rem}
+.hd h1{font-size:22px;font-weight:500;margin-bottom:5px}
+.hd p{font-size:14px;color:var(--color-text-secondary)}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+.nb{padding:6px 14px;border:0.5px solid var(--color-border-secondary);border-radius:20px;background:transparent;cursor:pointer;font-size:13px;color:var(--color-text-secondary);font-family:var(--font-sans);transition:all .15s}
+.nb:hover{background:var(--color-background-secondary)}
+.nb.on{background:#EEEDFE;border-color:#7F77DD;color:#3C3489}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.st{font-size:16px;font-weight:500;margin-bottom:10px}
+.hl{border-left:3px solid #7F77DD;padding:9px 14px;background:#EEEDFE;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;margin:10px 0}
+.hl p{font-size:13px;color:#3C3489;line-height:1.6}
+.hl.tl{border-left-color:#1D9E75;background:#E1F5EE}.hl.tl p{color:#085041}
+.btn{padding:8px 18px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;cursor:pointer;font-size:13px;font-family:var(--font-sans);color:var(--color-text-primary);transition:all .15s}
+.btn:hover{background:var(--color-background-secondary)}.btn:active{transform:scale(.98)}
+.btnp{background:#EEEDFE;border-color:#7F77DD;color:#3C3489}.btnp:hover{background:#CECBF6}
+.btns{background:#E1F5EE;border-color:#1D9E75;color:#085041}.btns:hover{background:#9FE1CB}
+.btnr{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}.btnr:hover{background:#F7C1C1}
+.btnd{opacity:.35;pointer-events:none}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.2rem}
+.filt{padding:5px 12px;border:0.5px solid var(--color-border-secondary);border-radius:20px;background:transparent;cursor:pointer;font-size:12px;color:var(--color-text-secondary);font-family:var(--font-sans);transition:all .15s}
+.filt:hover{background:var(--color-background-secondary)}
+.filt.on{background:#EEEDFE;border-color:#7F77DD;color:#3C3489}
+.fc-wrap{perspective:800px;margin:10px 0;min-height:220px}
+.fc{width:100%;min-height:200px;border-radius:var(--border-radius-lg);cursor:pointer;transform-style:preserve-3d;transition:transform .5s;position:relative}
+.fc.flipped{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;width:100%;min-height:200px;border-radius:var(--border-radius-lg);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1.5rem;text-align:center;border:0.5px solid var(--color-border-tertiary)}
+.fc-back{transform:rotateY(180deg)}
+.fc-front{background:var(--color-background-primary)}
+.fc-back.lv-easy{background:#E1F5EE;border-color:#5DCAA5}
+.fc-back.lv-mid{background:#EEEDFE;border-color:#7F77DD}
+.fc-back.lv-hard{background:#FAECE7;border-color:#F0997B}
+.fc-qnum{font-size:12px;color:var(--color-text-tertiary);margin-bottom:8px}
+.fc-lv{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500;margin-bottom:12px}
+.lv-easy-badge{background:#E1F5EE;color:#085041}
+.lv-mid-badge{background:#EEEDFE;color:#3C3489}
+.lv-hard-badge{background:#FAECE7;color:#712B13}
+.fc-q{font-size:16px;font-weight:500;line-height:1.55;color:var(--color-text-primary)}
+.fc-hint{font-size:12px;color:var(--color-text-tertiary);margin-top:12px}
+.fc-ans{font-size:20px;font-weight:500;margin-bottom:8px}
+.fc-ans.lv-easy{color:#085041}
+.fc-ans.lv-mid{color:#3C3489}
+.fc-ans.lv-hard{color:#712B13}
+.fc-exp{font-size:13px;line-height:1.6;margin-top:6px}
+.fc-exp.lv-easy{color:#0F6E56}
+.fc-exp.lv-mid{color:#534AB7}
+.fc-exp.lv-hard{color:#993C1D}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.pager-info{font-size:13px;color:var(--color-text-secondary)}
+.prog-bar{height:5px;background:var(--color-border-tertiary);border-radius:3px;margin-bottom:1rem}
+.prog-fill{height:100%;background:#7F77DD;border-radius:3px;transition:width .3s}
+.grade-row{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.grade-btn{padding:6px 16px;border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;font-family:var(--font-sans);border:0.5px solid;transition:all .15s;display:none}
+.grade-btn:hover{opacity:.85}
+.grade-btn.show{display:block}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center}
+.stat-num{font-size:24px;font-weight:500}
+.stat-lbl{font-size:12px;color:var(--color-text-secondary);margin-top:3px}
+.num-ok{color:#1D9E75}.num-ng{color:#E24B4A}.num-sk{color:#888780}
+.qi{padding:9px 13px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;font-family:var(--font-sans);background:transparent;color:var(--color-text-primary);text-align:left;transition:all .15s;width:100%;margin-bottom:7px}
+.qi:hover:not(:disabled){background:var(--color-background-secondary)}
+.qi.ok{background:#E1F5EE;border-color:#1D9E75;color:#085041}
+.qi.ng{background:#FCEBEB;border-color:#E24B4A;color:#501313}
+.qfb{font-size:13px;padding:9px 13px;border-radius:var(--border-radius-md);margin-bottom:12px;line-height:1.55}
+.qfb.ok{background:#E1F5EE;color:#085041}.qfb.ng{background:#FCEBEB;color:#501313}
+.qn{font-size:13px;color:var(--color-text-secondary)}
+.sc{text-align:center;padding:2rem}
+.scn{font-size:48px;font-weight:500;color:#534AB7}
+.scl{font-size:14px;color:var(--color-text-secondary);margin-top:5px}
+.scm{font-size:15px;margin-top:14px}
+.summary-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.sum-badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500}
+</style>
+
+<div class="w">
+  <div class="hd">
+    <h1>트리/그래프 문제 30선</h1>
+    <p>중등정보올림피아드 — 기초 10 · 중급 10 · 심화 10</p>
+  </div>
+
+  <nav class="nav">
+    <button class="nb on" onclick="show('flash')">플래시카드</button>
+    <button class="nb" onclick="show('quiz')">객관식 퀴즈</button>
+    <button class="nb" onclick="show('summary')">핵심 요약</button>
+  </nav>
+
+  <!-- 플래시카드 -->
+  <div id="s-flash" class="sec on">
+    <div class="filter-row" id="flash-filters">
+      <button class="filt on" onclick="setFlashFilter('all',this)">전체 30문제</button>
+      <button class="filt" onclick="setFlashFilter('easy',this)">기초 (1-10)</button>
+      <button class="filt" onclick="setFlashFilter('mid',this)">중급 (11-20)</button>
+      <button class="filt" onclick="setFlashFilter('hard',this)">심화 (21-30)</button>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="fc-prog"></div></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num num-ok" id="cnt-ok">0</div><div class="stat-lbl">알고 있음</div></div>
+      <div class="stat-box"><div class="stat-num num-ng" id="cnt-ng">0</div><div class="stat-lbl">틀림</div></div>
+      <div class="stat-box"><div class="stat-num num-sk" id="cnt-sk">0</div><div class="stat-lbl">건너뜀</div></div>
+    </div>
+    <div class="card" style="padding:0;border:none;background:transparent;margin-bottom:6px;">
+      <div class="fc-wrap" id="fc-wrap">
+        <div class="fc" id="fc-card" onclick="flipCard()">
+          <div class="fc-front" id="fc-front"></div>
+          <div class="fc-back" id="fc-back"></div>
+        </div>
+      </div>
+    </div>
+    <div class="grade-row">
+      <button class="grade-btn btnr" id="gb-ng" onclick="gradeCard('ng')">틀렸어요</button>
+      <button class="grade-btn btns" id="gb-ok" onclick="gradeCard('ok')">알고 있어요</button>
+    </div>
+    <div class="pager" style="margin-top:14px;">
+      <button class="btn" id="fc-prev" onclick="moveCard(-1)">← 이전</button>
+      <span class="pager-info" id="fc-info"></span>
+      <button class="btn" id="fc-next" onclick="moveCard(1)">다음 →</button>
+    </div>
+    <div style="text-align:center;margin-top:10px;">
+      <button class="btn" onclick="resetFlash()">처음부터</button>
+      <button class="btn" onclick="shuffleFlash()" style="margin-left:6px;">섞기</button>
+    </div>
+  </div>
+
+  <!-- 객관식 퀴즈 -->
+  <div id="s-quiz" class="sec">
+    <div class="filter-row" id="quiz-filters">
+      <button class="filt on" onclick="setQuizFilter('all',this)">전체</button>
+      <button class="filt" onclick="setQuizFilter('easy',this)">기초</button>
+      <button class="filt" onclick="setQuizFilter('mid',this)">중급</button>
+      <button class="filt" onclick="setQuizFilter('hard',this)">심화</button>
+    </div>
+    <div class="card" id="qbox"><div id="qarea"></div></div>
+  </div>
+
+  <!-- 핵심 요약 -->
+  <div id="s-summary" class="sec">
+    <div class="card">
+      <div class="st">트리 핵심 공식</div>
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px;">
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:8px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);">트리 = 사이클 없음 + 연결 + 간선 수 = n−1</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:8px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);">간선 수 = 정점 수 − 1 &nbsp;/&nbsp; 정점 수 = 간선 수 + 1</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:8px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);">트리에 간선 추가 → 사이클 발생&nbsp;&nbsp;|&nbsp;&nbsp;트리에서 간선 제거 → 그래프 분리</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:8px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);">두 정점 사이 경로는 정확히 1개</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="st">탐색 알고리즘 비교</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+        <div style="background:#EEEDFE;border-radius:var(--border-radius-md);padding:12px;">
+          <div style="font-size:12px;color:#534AB7;margin-bottom:8px;font-weight:500;">DFS (깊이 우선)</div>
+          <div style="font-size:13px;color:#3C3489;line-height:1.7;">스택 / 재귀<br>연결 요소 · 경로<br>백트래킹 기초</div>
+        </div>
+        <div style="background:#E1F5EE;border-radius:var(--border-radius-md);padding:12px;">
+          <div style="font-size:12px;color:#0F6E56;margin-bottom:8px;font-weight:500;">BFS (너비 우선)</div>
+          <div style="font-size:13px;color:#085041;line-height:1.7;">큐(Queue)<br>최단거리 보장<br>최소 이동 횟수</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="st">그래프 표현 방법</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+        <div style="background:#E6F1FB;border-radius:var(--border-radius-md);padding:12px;">
+          <div style="font-size:12px;color:#185FA5;margin-bottom:6px;font-weight:500;">인접 행렬</div>
+          <div style="font-size:13px;color:#0C447C;line-height:1.6;">n×n 2차원 배열<br>연결 여부를 0/1로</div>
+        </div>
+        <div style="background:#FAEEDA;border-radius:var(--border-radius-md);padding:12px;">
+          <div style="font-size:12px;color:#633806;margin-bottom:6px;font-weight:500;">인접 리스트</div>
+          <div style="font-size:13px;color:#412402;line-height:1.6;">정점별 연결 목록<br>메모리 효율적</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="st">기타 핵심 용어</div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:7px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);">차수(Degree) = 정점에 연결된 간선 수</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:7px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);">리프(Leaf) = 자식이 없는 노드</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:7px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);">루트(Root) = 부모 없이 존재하는 최상위 노드</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:7px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);">MST(최소 신장 트리) = 최소 비용으로 모든 정점 연결 → 크루스칼 / 프림</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:7px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);">이진 탐색 트리 = 왼쪽 자식 &lt; 부모 &lt; 오른쪽 자식</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:7px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);">가중치 그래프 = 간선에 거리·비용 등 값 포함</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ALL=[
+  {id:1,lv:'easy',q:'정점 5개, 간선 4개인 연결 그래프는 항상 트리인가?',ans:'YES',exp:'연결 + 간선 = 정점−1 (4=5−1) → 트리 조건 완벽 충족'},
+  {id:2,lv:'easy',q:'정점 6개, 간선 6개인 그래프는 트리인가?',ans:'NO',exp:'트리의 간선 수 = 정점−1 = 5 이어야 함. 6≠5이므로 사이클 존재'},
+  {id:3,lv:'easy',q:'트리에서 정점이 10개일 때 간선 개수는?',ans:'9',exp:'공식: 간선 = 정점−1 = 10−1 = 9'},
+  {id:4,lv:'easy',q:'정점 A의 차수가 3이면 무엇을 의미하는가?',ans:'A에 연결된 간선이 3개',exp:'차수(Degree) = 해당 정점에 연결된 간선의 개수'},
+  {id:5,lv:'easy',q:'사이클이 있는 그래프는 트리인가?',ans:'NO',exp:'트리는 반드시 사이클이 없어야 한다'},
+  {id:6,lv:'easy',q:'모든 정점이 연결되어 있지 않은 그래프는 트리인가?',ans:'NO',exp:'트리는 반드시 연결 그래프여야 한다'},
+  {id:7,lv:'easy',q:'트리에서 두 정점 사이의 경로는 몇 개 존재하는가?',ans:'1개 (유일)',exp:'사이클이 없기 때문에 두 정점 사이 경로는 정확히 1개'},
+  {id:8,lv:'easy',q:'루트가 있는 트리에서 자식이 없는 노드를 무엇이라 하는가?',ans:'리프(Leaf)',exp:'리프 = 단말 노드 = 자식이 하나도 없는 노드'},
+  {id:9,lv:'easy',q:'방향 그래프에서 간선 A→B는 무엇을 의미하는가?',ans:'A에서 B로만 이동 가능',exp:'방향 있음 → A→B는 가능, B→A는 불가'},
+  {id:10,lv:'easy',q:'간선에 비용(거리, 시간 등)이 있는 그래프를 무엇이라 하는가?',ans:'가중치 그래프',exp:'가중치 = 간선에 부여된 값 (거리, 비용, 시간 등)'},
+  {id:11,lv:'mid',q:'정점 7개인 트리에서 리프 노드가 4개라면 내부 노드는 몇 개인가?',ans:'3개',exp:'전체 = 리프 + 내부 → 7 = 4 + x → x = 3'},
+  {id:12,lv:'mid',q:'그래프에서 모든 정점이 연결되어 있는 상태를 무엇이라 하는가?',ans:'연결 그래프',exp:'어떤 두 정점 사이에도 경로가 존재하면 연결 그래프'},
+  {id:13,lv:'mid',q:'사이클이 없는 그래프를 무엇이라 하는가?',ans:'트리 또는 포레스트',exp:'연결되어 있으면 트리, 아니면 포레스트(여러 트리의 모음)'},
+  {id:14,lv:'mid',q:'그래프가 연결되어 있지 않으면 어떤 구조가 되는가?',ans:'포레스트 (여러 트리)',exp:'비연결 그래프 = 여러 개의 연결 요소 = 포레스트'},
+  {id:15,lv:'mid',q:'트리의 간선 수가 12라면 정점 수는?',ans:'13',exp:'정점 = 간선 + 1 = 12 + 1 = 13'},
+  {id:16,lv:'mid',q:'DFS와 BFS의 핵심 차이점은?',ans:'DFS: 깊이 우선 / BFS: 너비 우선',exp:'DFS = 한 방향 끝까지 / BFS = 가까운 곳부터'},
+  {id:17,lv:'mid',q:'큐(Queue)를 사용하는 탐색은?',ans:'BFS',exp:'BFS는 먼저 발견한 정점을 먼저 탐색 → FIFO 구조인 큐 사용'},
+  {id:18,lv:'mid',q:'스택(Stack)을 사용하는 탐색은?',ans:'DFS',exp:'DFS는 재귀 또는 스택(LIFO)을 사용'},
+  {id:19,lv:'mid',q:'이진 트리에서 각 노드의 최대 자식 수는?',ans:'2',exp:'이진(Binary) 트리 = 자식이 최대 2개'},
+  {id:20,lv:'mid',q:'루트에서 가장 먼 노드까지의 거리를 무엇이라 하는가?',ans:'트리의 높이(Height)',exp:'높이 = 루트에서 가장 먼 리프까지의 간선 수'},
+  {id:21,lv:'hard',q:'정점 8개, 간선 7개이고 연결된 그래프는 반드시 트리인가?',ans:'YES',exp:'연결 + 간선 = 정점−1 (7=8−1) → 트리 조건 완벽 충족'},
+  {id:22,lv:'hard',q:'트리에 간선을 하나 추가하면 어떻게 되는가?',ans:'사이클 발생',exp:'트리 = 간선이 최소한으로 연결된 구조. 하나 추가 → 두 정점 사이 경로가 2개 → 사이클'},
+  {id:23,lv:'hard',q:'트리에서 간선을 하나 제거하면 어떻게 되는가?',ans:'그래프가 두 부분으로 분리',exp:'트리의 모든 간선은 연결에 필수적. 하나 제거 → 연결 끊김'},
+  {id:24,lv:'hard',q:'그래프에서 사이클이 존재하는지 확인하는 대표 알고리즘은?',ans:'DFS 또는 유니온 파인드',exp:'DFS로 백엣지 탐지 / 유니온 파인드로 같은 집합 체크'},
+  {id:25,lv:'hard',q:'그래프에서 최소 비용으로 모든 정점을 연결하는 트리는?',ans:'최소 신장 트리 (MST)',exp:'MST = Minimum Spanning Tree. 가중치 합이 최소인 스패닝 트리'},
+  {id:26,lv:'hard',q:'MST를 구하는 대표 알고리즘 2개는?',ans:'크루스칼, 프림',exp:'크루스칼: 간선 정렬 + 유니온 파인드 / 프림: 현재 트리에서 최소 간선 추가'},
+  {id:27,lv:'hard',q:'트리에서 부모 없이 존재하는 노드는?',ans:'루트(Root)',exp:'루트 = 트리의 최상위 노드. 유일하며 부모가 없다'},
+  {id:28,lv:'hard',q:'이진 탐색 트리(BST)에서 왼쪽 노드 값은 부모보다?',ans:'작다',exp:'BST: 왼쪽 < 부모 < 오른쪽. 이 순서로 탐색하면 정렬된 순서'},
+  {id:29,lv:'hard',q:'그래프를 n×n 행렬로 표현하는 방법은?',ans:'인접 행렬 (Adjacency Matrix)',exp:'연결 여부를 0/1로 표현. 확인 O(1)이나 메모리 O(n²)'},
+  {id:30,lv:'hard',q:'그래프를 각 정점의 이웃 목록으로 표현하는 방법은?',ans:'인접 리스트 (Adjacency List)',exp:'메모리 효율적. 간선 탐색 O(V+E)'},
+];
+
+const lvColors={easy:'lv-easy',mid:'lv-mid',hard:'lv-hard'};
+const lvLabel={easy:'기초',mid:'중급',hard:'심화'};
+
+let flashPool=ALL.slice();
+let fcIdx=0;
+let fcFlipped=false;
+let fcGrades={ok:0,ng:0,sk:0};
+let fcFilter='all';
+
+function getPool(filter){return filter==='all'?ALL.slice():ALL.filter(p=>p.lv===filter);}
+
+function setFlashFilter(f,btn){
+  fcFilter=f;
+  document.querySelectorAll('#flash-filters .filt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  flashPool=getPool(f);
+  fcIdx=0;fcFlipped=false;fcGrades={ok:0,ng:0,sk:0};
+  renderCard();updateStats();
+}
+
+function resetFlash(){
+  flashPool=getPool(fcFilter);
+  fcIdx=0;fcFlipped=false;fcGrades={ok:0,ng:0,sk:0};
+  renderCard();updateStats();
+}
+function shuffleFlash(){
+  for(let i=flashPool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashPool[i],flashPool[j]]=[flashPool[j],flashPool[i]];}
+  fcIdx=0;fcFlipped=false;renderCard();
+}
+
+function renderCard(){
+  const p=flashPool[fcIdx];
+  const lv=p.lv;
+  document.getElementById('fc-front').innerHTML=`
+    <div class="fc-qnum">문제 ${fcIdx+1} / ${flashPool.length} &nbsp;|&nbsp; #${p.id}번</div>
+    <span class="fc-lv ${lv}-badge">${lvLabel[lv]}</span>
+    <div class="fc-q">${p.q}</div>
+    <div class="fc-hint">클릭해서 정답 확인</div>
+  `;
+  document.getElementById('fc-back').className=`fc-back ${lvColors[lv]}`;
+  document.getElementById('fc-back').innerHTML=`
+    <div class="fc-qnum">정답</div>
+    <div class="fc-ans ${lvColors[lv]}">${p.ans}</div>
+    <div class="fc-exp ${lvColors[lv]}">${p.exp}</div>
+  `;
+  const card=document.getElementById('fc-card');
+  if(fcFlipped)card.classList.add('flipped');else card.classList.remove('flipped');
+  document.getElementById('fc-info').textContent=(fcIdx+1)+' / '+flashPool.length;
+  document.getElementById('fc-prog').style.width=Math.round((fcIdx+1)/flashPool.length*100)+'%';
+  document.getElementById('fc-prev').classList.toggle('btnd',fcIdx===0);
+  document.getElementById('fc-next').classList.toggle('btnd',fcIdx===flashPool.length-1);
+  ['gb-ok','gb-ng'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.classList.toggle('show',fcFlipped);
+  });
+}
+
+function flipCard(){
+  fcFlipped=!fcFlipped;
+  document.getElementById('fc-card').classList.toggle('flipped',fcFlipped);
+  ['gb-ok','gb-ng'].forEach(id=>document.getElementById(id).classList.toggle('show',fcFlipped));
+}
+
+function gradeCard(g){
+  fcGrades[g]++;
+  updateStats();
+  if(fcIdx<flashPool.length-1){fcIdx++;fcFlipped=false;renderCard();}
+  else{
+    document.getElementById('fc-front').innerHTML=`<div style="font-size:16px;font-weight:500;color:var(--color-text-primary);">완료!</div><div style="font-size:14px;color:var(--color-text-secondary);margin-top:8px;">알고 있음: ${fcGrades.ok} / 틀림: ${fcGrades.ng}</div>`;
+    document.getElementById('fc-back').innerHTML='';
+    ['gb-ok','gb-ng'].forEach(id=>document.getElementById(id).classList.remove('show'));
+  }
+}
+
+function moveCard(d){
+  const next=fcIdx+d;
+  if(next<0||next>=flashPool.length)return;
+  fcIdx=next;fcFlipped=false;renderCard();
+}
+
+function updateStats(){
+  document.getElementById('cnt-ok').textContent=fcGrades.ok;
+  document.getElementById('cnt-ng').textContent=fcGrades.ng;
+  document.getElementById('cnt-sk').textContent=fcGrades.sk;
+}
+
+let qFilter='all';
+let qPool=[];
+let qcur=0,qscore=0;
+
+function setQuizFilter(f,btn){
+  qFilter=f;
+  document.querySelectorAll('#quiz-filters .filt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  startQuiz();
+}
+
+function startQuiz(){
+  const base=getPool(qFilter);
+  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  qPool=shuffle(base.map(p=>({...p,opts:genOpts(p)}))).slice(0,10);
+  qcur=0;qscore=0;rq();
+}
+
+function genOpts(p){
+  const correct=p.ans;
+  const pool=ALL.filter(x=>x.id!==p.id).map(x=>x.ans);
+  const wrong=[];
+  const shuffled=pool.sort(()=>Math.random()-.5);
+  for(const s of shuffled){if(!wrong.includes(s)&&s!==correct)wrong.push(s);if(wrong.length>=3)break;}
+  while(wrong.length<3){wrong.push('해당 없음');}
+  const opts=[correct,...wrong.slice(0,3)];
+  return opts.sort(()=>Math.random()-.5);
+}
+
+function rq(){
+  const qa=document.getElementById('qarea');
+  if(qcur>=qPool.length){
+    const p=Math.round(qscore/qPool.length*100);
+    const m=p>=90?'완벽합니다!':p>=70?'잘 풀었습니다!':p>=50?'조금 더 연습해 보세요.':'핵심 공식을 다시 확인하세요.';
+    qa.innerHTML=`<div class="sc"><div class="scn">${qscore}/${qPool.length}</div><div class="scl">정답률 ${p}%</div><div class="scm">${m}</div><button class="btn btnp" style="margin-top:18px;" onclick="startQuiz()">다시 풀기 (새 10문제)</button></div>`;
+    return;
+  }
+  const q=qPool[qcur];
+  const opts=q.opts.map((o,i)=>`<button class="qi" id="qi${i}" onclick="qa(${i})">${o}</button>`).join('');
+  const lvbadge=`<span style="font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500;background:${q.lv==='easy'?'#E1F5EE':q.lv==='mid'?'#EEEDFE':'#FAECE7'};color:${q.lv==='easy'?'#085041':q.lv==='mid'?'#3C3489':'#712B13'};">${lvLabel[q.lv]} #${q.id}</span>`;
+  qa.innerHTML=`<div class="qn" style="margin-bottom:6px;">${lvbadge} &nbsp;문제 ${qcur+1} / ${qPool.length}</div><div style="font-size:15px;font-weight:500;margin:8px 0 14px;line-height:1.5;">${q.q}</div><div>${opts}</div><div id="qfb"></div><div style="display:flex;justify-content:flex-end;margin-top:8px;"><button class="btn btnp" id="nb" style="display:none;" onclick="qcur++;rq()">다음 →</button></div>`;
+}
+
+function qa(i){
+  const q=qPool[qcur];
+  document.querySelectorAll('.qi').forEach(b=>b.disabled=true);
+  const sel=q.opts[i];
+  const ci=q.opts.indexOf(q.ans);
+  if(sel===q.ans){qscore++;document.getElementById('qi'+i).classList.add('ok');document.getElementById('qfb').innerHTML=`<div class="qfb ok">정답입니다! ${q.exp}</div>`;}
+  else{document.getElementById('qi'+i).classList.add('ng');if(ci>=0)document.getElementById('qi'+ci).classList.add('ok');document.getElementById('qfb').innerHTML=`<div class="qfb ng">틀렸습니다. 정답: ${q.ans}<br>${q.exp}</div>`;}
+  document.getElementById('nb').style.display='block';
+}
+
+function show(n){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s-'+n).classList.add('on');
+  const ns=['flash','quiz','summary'];
+  document.querySelectorAll('.nav .nb').forEach((b,i)=>b.classList.toggle('on',ns[i]===n));
+  if(n==='quiz') startQuiz();
+}
+
+renderCard();
+updateStats();
+</script>
